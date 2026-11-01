@@ -113,8 +113,9 @@
           class="flex flex-col md:flex-row md:items-center md:justify-between gap-2"
         >
           <p class="italic text-sm text-gray-600 dark:text-gray-400 max-w-lg">
-            M.S. student interested in Machine Learning, HCI, and Embedded
-            Systems, with applications in Healthcare and Software Engineering.
+            M.S. student working on human-centered health technology and AI: how
+            people make sense of passively collected data and model outputs, and
+            how to design for it.
           </p>
 
           <div

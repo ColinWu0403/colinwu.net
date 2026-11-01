@@ -1,13 +1,13 @@
 <!-- src/components/SkillsSection.vue -->
 <script setup>
 const skills = [
-  { icon: "fas fa-brain", label: "Machine Learning" },
   { icon: "fas fa-computer", label: "Human-Computer Interaction" },
-  { icon: "fas fa-laptop-medical", label: "Bioinformatics" },
-  { icon: "fas fa-circle-nodes", label: "Natural Language Processing" },
-  { icon: "fas fa-terminal", label: "Software Engineering" },
+  { icon: "fas fa-heart-pulse", label: "Health Informatics" },
+  { icon: "fas fa-brain", label: "Machine Learning" },
+  { icon: "fas fa-user-gear", label: "Human-Centered AI" },
+  { icon: "fas fa-wave-square", label: "Wearable & Passive Sensing" },
   { icon: "fas fa-robot", label: "Large Language Models" },
-  { icon: "fas fa-microchip", label: "Embedded Systems" },
+  { icon: "fas fa-circle-nodes", label: "Natural Language Processing" },
 ];
 </script>
 

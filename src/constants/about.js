@@ -11,19 +11,19 @@
 
 export const bio = [
   [
-    "Hello! I'm Colin Wu / 吳其澤.\nI'm a master's student studying Computer Science at Texas A&M, and I want to be a researcher. I was born in Belize City, Belize 🇧🇿 and lived there until leaving for college. I also identify as Taiwanese 🇹🇼, as my parents are from there.",
+    "Hello! I'm Colin Wu / 吳其澤.\n\nI'm a master's student studying Computer Science at Texas A&M, and I want to be a researcher. I was born in Belize City, Belize 🇧🇿 and lived there until leaving for college. I also identify as Taiwanese 🇹🇼, as my parents are from there.",
   ],
   [
-    "Outside of computers, I play the piano, produce ",
+    "Outside of computers, I play the piano, make ",
     {
       icon: "fas fa-music",
-      label: "music",
+      label: "my SoundCloud",
       url: "https://soundcloud.com/lyenzmusic",
     },
     ", and write about random stuff on my ",
     { text: "blog", url: "/blog" },
     ". I also like hiking and ",
-    { icon: "fas fa-camera", label: "taking photos of", url: "/gallery" },
+    { icon: "fas fa-camera", label: "gallery", url: "/gallery" },
     " wherever I end up.",
   ],
 ];
@@ -41,10 +41,10 @@ export const stats = [
     label: "Diet",
     art: "nom nom",
     parts: [
-      "I ",
+      "Documentation: ",
       {
         icon: "fas fa-utensils",
-        label: "eat",
+        label: "My Beli",
         url: "https://beliapp.co/profile/lyenz",
       },
       ".",

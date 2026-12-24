@@ -63,7 +63,7 @@ const titleUrl = computed(
   <article class="group flex flex-col sm:flex-row gap-5">
     <!-- Teaser image -->
     <div
-      class="relative flex-shrink-0 overflow-hidden rounded-sm border border-black/10 dark:border-white/10 aspect-[16/10] w-full"
+      class="relative flex-shrink-0 overflow-hidden rounded-sm border border-black/10 dark:border-white/10 bg-light dark:bg-primary aspect-[16/10] w-full"
       :class="compact ? 'sm:w-44' : 'sm:w-60'"
     >
       <template v-if="pub.image">

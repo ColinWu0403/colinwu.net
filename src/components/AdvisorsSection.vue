@@ -3,12 +3,12 @@
 const people = [
   {
     name: "Prof. Yasaman Sefidgar",
-    role: "Texas A&M Univeristy",
+    role: "Texas A&M University",
     url: "https://yasamansefidgar.com/",
   },
   {
     name: "Prof. Tianyi Zhang",
-    role: "Purdue Univeristy",
+    role: "Purdue University",
     url: "https://tianyi-zhang.github.io/",
   },
 ];

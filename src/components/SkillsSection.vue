@@ -31,7 +31,7 @@ const skills = [
       <span
         v-for="skill in skills"
         :key="skill.label"
-        class="flex items-center gap-2 px-4 py-2 rounded-sm text-sm font-medium border border-black/10 dark:border-white/10 bg-light dark:bg-white/5 text-gray-700 dark:text-gray-300"
+        class="flex items-center gap-2 px-4 py-2 rounded-sm text-sm font-medium border border-black/10 dark:border-white/10 bg-light dark:bg-[#110e1e] text-gray-700 dark:text-gray-300"
       >
         <i
           :class="skill.icon"

@@ -2,7 +2,7 @@
 <template>
   <div
     class="flex flex-col dark:bg-darker_slate text-white rounded-sm shadow-md border border-white/5"
-    :class="compact ? 'p-4 bg-pink/5' : 'p-5 bg-blueish/5'"
+    :class="compact ? 'p-4 bg-[#fff5fc]' : 'p-5 bg-blueish/5'"
   >
     <h2
       class="font-bold text-primary dark:text-white mb-2"

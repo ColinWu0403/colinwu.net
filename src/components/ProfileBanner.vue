@@ -1,7 +1,7 @@
 <!-- src/components/ProfileBanner.vue -->
 <template>
   <div
-    class="w-full rounded-sm border border-black/10 dark:border-white/10 bg-blueish/3 dark:bg-darker_slate p-6 md:p-8"
+    class="w-full rounded-sm border border-black/10 dark:border-white/10 bg-light dark:bg-[#110e1e] p-6 md:p-8"
   >
     <div
       class="flex flex-col md:flex-row md:items-center gap-8 md:ml-12 md:mr-12"

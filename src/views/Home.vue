@@ -1,13 +1,19 @@
 <!-- src/views/Home.vue -->
 <template>
   <div class="relative max-w-8xl mx-auto px-6 md:px-12 py-10">
-    <ProfileBanner />
-    <NewsSection />
-    <SelectedPublications />
-    <SkillsSection />
-    <ProjectSection />
-    <AdvisorsSection />
-    <MiscSection />
+    <AsciiWaves
+      class="quiet-center"
+      :waves="['tone', 'dots', 'spectrum', 'heartbeat']"
+    />
+    <div class="relative z-10">
+      <ProfileBanner />
+      <NewsSection />
+      <SelectedPublications />
+      <SkillsSection />
+      <ProjectSection />
+      <AdvisorsSection />
+      <MiscSection />
+    </div>
   </div>
 </template>
 
@@ -21,6 +27,7 @@ import MiscSection from "../components/MiscSection.vue";
 import SkillsSection from "../components/SkillsSection.vue";
 import ProjectSection from "../components/ProjectSection.vue";
 import SelectedPublications from "../components/SelectedPublications.vue";
+import AsciiWaves from "../components/AsciiWaves.vue";
 
 useHead({
   meta: [
@@ -32,6 +39,21 @@ useHead({
 </script>
 
 <style scoped>
+/* Waves are full strength at the screen edges and faint behind the content
+   column (max-w-6xl). On small screens the bright edge is the page padding. */
+.quiet-center {
+  --quiet: rgb(0 0 0 / 0.15);
+  --bright-until: max(0px, 50% - 46rem);
+  --quiet-from: max(1.5rem, 50% - 37rem);
+  mask-image: linear-gradient(
+    to right,
+    #000 var(--bright-until),
+    var(--quiet) var(--quiet-from),
+    var(--quiet) calc(100% - var(--quiet-from)),
+    #000 calc(100% - var(--bright-until))
+  );
+}
+
 /* Decorative divider styles */
 .divider-line-long {
   position: relative;

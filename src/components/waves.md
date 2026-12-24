@@ -3,7 +3,7 @@
 The animated background made of text characters. Six audio-style waves drift across the screen, and clicking the page distorts them.
 
 - **Code:** `src/components/AsciiWaves.vue`
-- **Used in:** `src/views/Home.vue` (four waves, faint behind the content) and `src/views/About.vue` (all six, full strength)
+- **Used in:** `src/views/Home.vue` (four waves) and `src/views/About.vue` (all six). Both fade behind the content
 
 Values shown here are the ones in the code when this was written. If they differ, trust the code.
 
@@ -34,7 +34,7 @@ Unless noted, everything is near the top of `AsciiWaves.vue`.
 | Reorder the waves                        | Order of the entries in `TRACES` |
 | Choose which waves a page shows          | `:waves="[...]"` on that page    |
 | Make one wave brighter or dimmer         | `level` in `TRACES`              |
-| Change how visible waves are behind text | `--quiet` in `Home.vue`          |
+| Change how visible waves are behind text | `--quiet` in `src/index.css`     |
 | Change a color                           | `INKS`                           |
 | Make a wave taller                       | `amp` in `TRACES`                |
 | Squeeze a wave tighter                   | Lower `length` in `TRACES`       |
@@ -179,7 +179,7 @@ From `0` (invisible) to `1` (brightest). Lower values also use lighter character
 
 Where two waves cross, the **brighter** one shows on top.
 
-### Behind the homepage content: `.quiet-center` in `Home.vue`
+### Behind the page content: `.quiet-center` in `src/index.css`
 
 The waves are full strength at the screen edges and fade to faint behind the content.
 
@@ -187,13 +187,23 @@ The waves are full strength at the screen edges and fade to faint behind the con
 | bright |  fading  |      faint (content)      |  fading  | bright |
 ```
 
-| Value            | Now     | What it does                                                                                                      |
-| ---------------- | ------- | ----------------------------------------------------------------------------------------------------------------- |
-| `--quiet`        | `0.15`  | Strength behind the content. `0` hides the waves there, `1` removes the fade                                      |
-| `--bright-until` | `46rem` | Where full brightness ends, measured from the center. **Lower** brings the bright part closer to the content      |
-| `--quiet-from`   | `37rem` | Where the faint area begins, measured from the center. Below `36rem`, the edges of the content get brighter waves |
+Add the class to turn it on. `--column` is half the width of the page's content, so the fade lines up with it:
 
-Keep `--bright-until` larger than `--quiet-from`. The `1.5rem` in `--quiet-from` is the bright sliver at each edge on small screens.
+```vue
+<AsciiWaves class="quiet-center" />
+<!-- Home: max-w-6xl, the default -->
+<AsciiWaves class="quiet-center" style="--column: 24rem" />
+<!-- About: max-w-3xl -->
+```
+
+| Value            | Now                  | What it does                                                                                  |
+| ---------------- | -------------------- | --------------------------------------------------------------------------------------------- |
+| `--column`       | `36rem`              | Half the content width. Set it per page, as above                                             |
+| `--quiet`        | `0.15`               | Strength behind the content. `0` hides the waves there, `1` removes the fade                  |
+| `--bright-until` | `10rem` past content | Where full brightness ends. A **smaller** number brings the bright part closer to the content |
+| `--quiet-from`   | `1rem` past content  | Where the faint area begins. Keep it smaller than `--bright-until`                            |
+
+`--quiet`, `--bright-until` and `--quiet-from` affect both pages. The `1.5rem` in `--quiet-from` is the bright sliver at each edge on small screens.
 
 Waves only show behind plain text. Boxes such as the profile banner and project cards have solid backgrounds that cover them.
 

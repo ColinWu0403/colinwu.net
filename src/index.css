@@ -75,3 +75,19 @@ a:hover {
   line-height: 1;
   vertical-align: -0.15em;
 }
+
+/* For <AsciiWaves>: full strength at the screen edges, faint behind the content.
+   --column is half the content width (36rem fits max-w-6xl). On small screens
+   the bright edge is just the page padding. */
+.quiet-center {
+  --quiet: rgb(0 0 0 / 0.15);
+  --bright-until: max(0px, 50% - var(--column, 36rem) - 10rem);
+  --quiet-from: max(1.5rem, 50% - var(--column, 36rem) - 1rem);
+  mask-image: linear-gradient(
+    to right,
+    #000 var(--bright-until),
+    var(--quiet) var(--quiet-from),
+    var(--quiet) calc(100% - var(--quiet-from)),
+    #000 calc(100% - var(--bright-until))
+  );
+}

@@ -39,21 +39,6 @@ useHead({
 </script>
 
 <style scoped>
-/* Waves are full strength at the screen edges and faint behind the content
-   column (max-w-6xl). On small screens the bright edge is the page padding. */
-.quiet-center {
-  --quiet: rgb(0 0 0 / 0.15);
-  --bright-until: max(0px, 50% - 46rem);
-  --quiet-from: max(1.5rem, 50% - 37rem);
-  mask-image: linear-gradient(
-    to right,
-    #000 var(--bright-until),
-    var(--quiet) var(--quiet-from),
-    var(--quiet) calc(100% - var(--quiet-from)),
-    #000 calc(100% - var(--bright-until))
-  );
-}
-
 /* Decorative divider styles */
 .divider-line-long {
   position: relative;

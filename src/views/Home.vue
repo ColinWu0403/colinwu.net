@@ -1,8 +1,9 @@
 <!-- src/views/Home.vue -->
 <template>
-  <div class="max-w-8xl mx-auto px-6 md:px-12 py-10">
+  <div class="relative max-w-8xl mx-auto px-6 md:px-12 py-10">
     <ProfileBanner />
     <NewsSection />
+    <SelectedPublications />
     <SkillsSection />
     <ProjectSection />
     <AdvisorsSection />
@@ -19,6 +20,7 @@ import AdvisorsSection from "../components/AdvisorsSection.vue";
 import MiscSection from "../components/MiscSection.vue";
 import SkillsSection from "../components/SkillsSection.vue";
 import ProjectSection from "../components/ProjectSection.vue";
+import SelectedPublications from "../components/SelectedPublications.vue";
 
 useHead({
   meta: [

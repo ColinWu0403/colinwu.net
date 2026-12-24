@@ -4,6 +4,7 @@ import "./index.css";
 import App from "./App.vue";
 import router from "./routes";
 import MarkdownLayoutBlog from "./components/MarkdownLayoutBlog.vue";
+import "academicons/css/academicons.min.css";
 
 const app = createApp(App);
 const head = createHead();

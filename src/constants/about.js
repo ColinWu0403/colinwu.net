@@ -9,28 +9,29 @@
 // - Leave url as "" if you don't have it yet. It shows as plain text, with an
 //   orange reminder on localhost only.
 
+import { gauge, pong, pacman } from "./asciiArt";
+
 export const bio = [
   [
-    "Hello! I'm Colin Wu / 吳其澤.\n\nI'm a master's student studying Computer Science at Texas A&M, and I want to be a researcher. I was born in Belize City, Belize 🇧🇿 and lived there until leaving for college. I also identify as Taiwanese 🇹🇼, as my parents are from there.",
+    "Hello! I'm Colin Wu (吳其澤, Wú Qízé).\n\nI'm a master's student studying Computer Science at Texas A&M, and I want to be a researcher. I was born in Belize City, Belize 🇧🇿 and lived there until leaving for college. I also identify as Taiwanese 🇹🇼, as my parents are from there.",
   ],
   [
     "Outside of computers, I play the piano, make ",
     {
       icon: "fas fa-music",
-      label: "my SoundCloud",
+      label: "My SoundCloud",
       url: "https://soundcloud.com/lyenzmusic",
     },
     ", and write about random stuff on my ",
     { text: "blog", url: "/blog" },
     ". I also like hiking and ",
-    { icon: "fas fa-camera", label: "gallery", url: "/gallery" },
+    { icon: "fas fa-camera", label: "My gallery", url: "/gallery" },
     " wherever I end up.",
   ],
 ];
 
 // Each stat is a label, a small ASCII picture, and a description.
-//   gauge: 0-1, drawn as a bar      art: any short text, instead of a gauge
-//   doomed: the bar tries to fill up, then falls back
+//   art: any short text, a bar like gauge(0.5), or an animation from asciiArt.js
 export const stats = [
   {
     label: "Siblings",
@@ -39,9 +40,9 @@ export const stats = [
   },
   {
     label: "Diet",
-    art: "nom nom",
+    art: pacman,
     parts: [
-      "Documentation: ",
+      "Documentation Here: ",
       {
         icon: "fas fa-utensils",
         label: "My Beli",
@@ -51,9 +52,8 @@ export const stats = [
     ],
   },
   {
-    label: "International tournament win rate",
-    gauge: 0,
-    doomed: true,
+    label: "Intl. tournament win rate",
+    art: pong,
     parts: [
       {
         text: "0%",
@@ -64,7 +64,7 @@ export const stats = [
   },
   {
     label: "Countries photographed",
-    gauge: 8 / 195,
+    art: gauge(8 / 195),
     parts: [{ text: "8", url: "/gallery" }, " down, about 187 to go."],
   },
   {

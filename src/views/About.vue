@@ -33,7 +33,7 @@
             v-for="(stat, i) in stats"
             :key="stat.label"
             class="stat py-2"
-            @pointerenter="gauges[i]?.tryAgain()"
+            @pointerenter="arts[i]?.play()"
           >
             <dt
               class="text-sm font-semibold uppercase tracking-wide text-magenta dark:text-tertiary"
@@ -42,15 +42,7 @@
             </dt>
             <dd class="stat-value">
               <span class="stat-art text-blueish dark:text-secondary">
-                <AsciiGauge
-                  v-if="stat.gauge !== undefined"
-                  :ref="(el) => (gauges[i] = el)"
-                  :value="stat.gauge"
-                  :doomed="stat.doomed"
-                />
-                <span v-else aria-hidden="true" class="whitespace-pre">{{
-                  stat.art
-                }}</span>
+                <AsciiArt :ref="(el) => (arts[i] = el)" :art="stat.art" />
               </span>
               <span><LinkedText :parts="stat.parts" /></span>
             </dd>
@@ -95,7 +87,7 @@
 import { useHead } from "@vueuse/head";
 import AsciiWaves from "../components/AsciiWaves.vue";
 import LinkedText from "../components/LinkedText.vue";
-import AsciiGauge from "../components/AsciiGauge.vue";
+import AsciiArt from "../components/AsciiArt.vue";
 import { bio, stats, interests } from "../constants/about";
 
 const emptyNote = import.meta.env.DEV ? "[empty, hidden on the live site]" : "";
@@ -104,7 +96,7 @@ const shownInterests = interests.filter(
   (interest) => import.meta.env.DEV || interest.items.length,
 );
 
-const gauges = []; // one per stat, so hovering a row can restart its bar
+const arts = []; // one per stat, so hovering a row can replay its animation
 
 useHead({
   meta: [

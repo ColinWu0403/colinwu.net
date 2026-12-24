@@ -16,6 +16,7 @@
     "@fortawesome/free-solid-svg-icons": "^6.5.2",
     "@fortawesome/vue-fontawesome": "^3.0.8",
     "@vueuse/head": "^0.9.8",
+    "academicons": "^1.9.5",
     "markdown-it-anchor": "^9.2.1",
     "markdown-it-footnote": "^4.0.0",
     "vue": "^3.4.29",

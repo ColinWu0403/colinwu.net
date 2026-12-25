@@ -1,9 +1,16 @@
 # ASCII Waves
 
-The animated background made of text characters. Six audio-style waves drift across the screen, and clicking the page distorts them.
+Animated audio-style waves made of text characters. Clicking the page distorts them. There are two components:
 
-- **Code:** `src/components/AsciiWaves.vue`
-- **Used in:** `src/views/Home.vue` (four waves) and `src/views/About.vue` (all six). Both fade behind the content
+- **`AsciiWaves`**: several waves as a full-screen background. Used in `Home.vue` (four waves) and `About.vue` (all six), fading behind the content
+- **`AsciiWave`**: one wave that stays inside a box. Used for each row in `Campuses.vue`
+
+| File                            | What's in it                                                     |
+| ------------------------------- | ---------------------------------------------------------------- |
+| `src/constants/waves.js`        | Every number and color you might tune, shared by both components |
+| `src/utils/useAsciiCanvas.js`   | The drawing, animation and click code, shared by both            |
+| `src/components/AsciiWaves.vue` | Spreads the waves over the screen on a shared curve              |
+| `src/components/AsciiWave.vue`  | Fits one wave to its box                                         |
 
 Values shown here are the ones in the code when this was written. If they differ, trust the code.
 
@@ -27,24 +34,25 @@ Values shown here are the ones in the code when this was written. If they differ
 
 ## 1. Quick lookup
 
-Unless noted, everything is near the top of `AsciiWaves.vue`.
+Unless noted, everything is in `src/constants/waves.js`. Changes to `TRACES`, `INKS`, `SIGNALS` and `RIPPLE` affect both components. `FLOW` and `amp` only affect the background.
 
-| I want to...                             | Change                           |
-| ---------------------------------------- | -------------------------------- |
-| Reorder the waves                        | Order of the entries in `TRACES` |
-| Choose which waves a page shows          | `:waves="[...]"` on that page    |
-| Make one wave brighter or dimmer         | `level` in `TRACES`              |
-| Change how visible waves are behind text | `--quiet` in `src/index.css`     |
-| Change a color                           | `INKS`                           |
-| Make a wave taller                       | `amp` in `TRACES`                |
-| Squeeze a wave tighter                   | Lower `length` in `TRACES`       |
-| Make one wave move faster                | `speed` in `TRACES`              |
-| Reverse a wave                           | Flip the sign of its `speed`     |
-| Speed up or slow down everything         | `:speed` on the page             |
-| Make waves overlap more or less          | `lag` in `FLOW`                  |
-| Make the big curves steeper or flatter   | `sway` in `FLOW`                 |
-| Make clicks stronger or weaker           | `intensity` in `RIPPLE`          |
-| Get finer or chunkier text               | `:font-size` on the page         |
+| I want to...                             | Change                                           |
+| ---------------------------------------- | ------------------------------------------------ |
+| Reorder the waves                        | Order of the entries in `TRACES`                 |
+| Choose which waves a page shows          | `:waves="[...]"` on that page                    |
+| Make one wave brighter or dimmer         | `level` in `TRACES`                              |
+| Change how visible waves are behind text | `--quiet` in `src/index.css`                     |
+| Change a color                           | `INKS`                                           |
+| Make a wave taller                       | `amp` in `TRACES`                                |
+| Squeeze a wave tighter                   | Lower `length` in `TRACES`                       |
+| Make one wave move faster                | `speed` in `TRACES`                              |
+| Reverse a wave                           | Flip the sign of its `speed`                     |
+| Speed up or slow down everything         | `:speed` on the page                             |
+| Make waves overlap more or less          | `lag` in `FLOW`                                  |
+| Make the big curves steeper or flatter   | `sway` in `FLOW`                                 |
+| Make clicks stronger or weaker           | `intensity` in `RIPPLE`                          |
+| Get finer or chunkier text               | `:font-size` on the page                         |
+| Change the wave in a campus row          | `wave` and `size` in `src/constants/campuses.js` |
 
 ---
 
@@ -63,6 +71,8 @@ fast signal:   _/\__/\__/\_        slow curve:   __....----''''----....__
 together: the small spikes follow the big bend
 ```
 
+A single wave in a box (`AsciiWave`) skips the slow curve and rides on a straight line instead.
+
 Four words used throughout:
 
 | Word       | Meaning                                                       |
@@ -80,12 +90,12 @@ Listed top to bottom, as they appear on screen. The name is what you use in code
 
 | Name        | Looks like                           | Based on                         | Dark mode  | Light mode |
 | ----------- | ------------------------------------ | -------------------------------- | ---------- | ---------- |
-| `tone`      | Smooth, fast wave                    | Sine wave on an oscilloscope     | Blue       | Light blue |
+| `tone`      | Smooth, fast wave                    | Sine wave on an oscilloscope     | Light blue | Light blue |
 | `dots`      | Cloud of `o O 0 @`                   | Stereometer                      | Orange     | Orange     |
 | `clip`      | Bars mirrored above and below a line | Audio clip in a DAW              | Violet     | Violet     |
 | `heartbeat` | Flat line with tall spikes           | ECG / heart monitor              | Red        | Red        |
-| `spectrum`  | Bouncing bars                        | Spectrum analyzer                | Teal       | Green-teal |
-| `saw`       | Slanted ramps with sharp drops       | Sawtooth wave on an oscilloscope | Light blue | Blue       |
+| `spectrum`  | Bouncing bars                        | Spectrum analyzer                | Lime       | Lime       |
+| `saw`       | Slanted ramps with sharp drops       | Sawtooth wave on an oscilloscope | Blue       | Blue       |
 
 None of them play or listen to real audio. They are math that imitates how audio looks.
 
@@ -150,6 +160,47 @@ Example:
 <AsciiWaves :waves="['tone', 'heartbeat']" :font-size="12" :speed="0.8" />
 ```
 
+### One wave inside a box: `AsciiWave`
+
+It fills its parent and never draws outside it. The parent must be `relative`, and content on top needs `relative` too.
+
+```vue
+<div class="relative">
+  <AsciiWave wave="heartbeat" :size="0.5" />
+  <div class="relative">
+    <!-- content goes here -->
+  </div>
+</div>
+```
+
+| Setting      | Default        | What it does                                                  |
+| ------------ | -------------- | ------------------------------------------------------------- |
+| `wave`       | required       | Which wave, by name                                           |
+| `:size`      | `0.8`          | Height. `0` is flat and `1` fills the box                     |
+| `:level`     | `0.6`          | Brightness, multiplied by the wave's own `level`              |
+| `:color`     | the wave's own | `{ dark: "#...", light: "#..." }`                             |
+| `:font-size` | `8`            | Character size in px. The wave's length shrinks along with it |
+| `:speed`     | `1`            | Speed of everything                                           |
+
+Each `AsciiWave` is its own small canvas and pauses while scrolled off screen.
+
+### The campus tier rows
+
+Each tier in `src/constants/campuses.js` picks its wave with `wave` and its height with `size`. The color comes from the tier's own `color`, not from `INKS`.
+
+| Tier | `wave`      | `size` |
+| ---- | ----------- | ------ |
+| S    | `spectrum`  | `0.85` |
+| A    | `saw`       | `0.7`  |
+| B    | `tone`      | `0.6`  |
+| C    | `clip`      | `0.5`  |
+| D    | `dots`      | `0.4`  |
+| F    | `heartbeat` | `0.35` |
+
+"Want to visit" isn't one of these waves. It is a line of text (`pattern`) that slides across using CSS.
+
+To dim or brighten every row at once, add `:level` to `<AsciiWave>` in `src/views/Campuses.vue`.
+
 ---
 
 ## 5. Order, and which waves show
@@ -207,7 +258,7 @@ Add the class to turn it on. `--column` is half the width of the page's content,
 
 Waves only show behind plain text. Boxes such as the profile banner and project cards have solid backgrounds that cover them.
 
-### Behind the navbar and footer: `edgeFade` in `resize()`
+### Behind the navbar and footer: `fade` in `AsciiWaves.vue`
 
 The waves dim near the top and bottom of the screen so the links stay readable. They are at 10% strength closest to the edge and full strength about 130px in. You probably won't need to change this.
 
@@ -220,10 +271,10 @@ The waves dim near the top and bottom of the screen so the links stay readable. 
 Each wave has one color per theme:
 
 ```js
-tone: { dark: "#4361EE", light: "#4cc9f0" },
+tone: { dark: "#4cc9f0", light: "#4cc9f0" },
 ```
 
-Most colors come from `tailwind.config.js`. The orange `dots` and the light mode `spectrum` color are custom.
+Most colors come from `tailwind.config.js`. The orange `dots` and lime `spectrum` colors are custom.
 
 ### Characters: `RAMP`
 
@@ -254,18 +305,20 @@ Each entry in `TRACES` looks like this:
   amp: 0.1,
   level: 1,
   steady: true,
+  rest: 0.4,
 },
 ```
 
-| Setting  | What it does                                                                                       |
-| -------- | -------------------------------------------------------------------------------------------------- |
-| `signal` | Which wave it is. Must match a name in `INKS`, and in `SIGNALS` (except `dots`)                    |
-| `style`  | How it is drawn (see below)                                                                        |
-| `length` | Width of one repeat, in px. **Smaller is tighter and busier.** Not used by `dots`                  |
-| `speed`  | Movement in px per second. Positive goes right, negative goes left                                 |
-| `amp`    | Height, as a fraction of the screen. `0.1` reaches up to 10% of the screen height from the curve   |
-| `level`  | Brightness, `0` to `1` (see [Brightness](#6-brightness))                                           |
-| `steady` | `true` keeps the wave the same height all the time. Without it, the wave swells up and quiets down |
+| Setting  | What it does                                                                                                             |
+| -------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `signal` | Which wave it is. Must match a name in `INKS`, and in `SIGNALS` (except `dots`)                                          |
+| `style`  | How it is drawn (see below)                                                                                              |
+| `length` | Width of one repeat, in px. **Smaller is tighter and busier.** Not used by `dots`                                        |
+| `speed`  | Movement in px per second. Positive goes right, negative goes left                                                       |
+| `amp`    | Height, as a fraction of the screen. `0.1` reaches up to 10% of the screen height from the curve                         |
+| `level`  | Brightness, `0` to `1` (see [Brightness](#6-brightness))                                                                 |
+| `rest`   | Only for `AsciiWave`: how far below the middle the wave sits, `0` to `1`, so waves that mostly go up still look centered |
+| `steady` | `true` keeps the wave the same height all the time. Without it, the wave swells up and quiets down                       |
 
 The four styles:
 
@@ -276,7 +329,7 @@ The four styles:
 | `bars`  | Separate bars rising from the curve | `spectrum`                 |
 | `dots`  | A loose cloud of dots               | `dots`                     |
 
-Keep the `spectrum` length at `18`. That makes each bar exactly two characters wide with a one-character gap at the default font size. If you change `:font-size`, use about `1.8 × font size`.
+Keep the `spectrum` length at `18`. That makes each bar exactly two characters wide with a one-character gap at the default font size. If you change `:font-size`, use about `1.8 × font size`. `AsciiWave` works this out by itself.
 
 ---
 
@@ -287,9 +340,9 @@ All waves follow the same slow curve, set in `FLOW`. Each one is slightly behind
 | Setting | Now     | What it does                                                                                              |
 | ------- | ------- | --------------------------------------------------------------------------------------------------------- |
 | `sway`  | `0.1`   | How far the curve swings up and down, as a fraction of the screen height. `0` gives straight rows         |
-| `bend`  | `1.2`   | How wide one bend is. `1` is the full screen width. Lower gives more bends                                |
+| `bend`  | `0.9`   | How wide one bend is. `1` is the full screen width. Lower gives more bends                                |
 | `drift` | `0.022` | How fast the curve moves, in cycles per second. At `0.022`, one cycle takes about 45 seconds              |
-| `lag`   | `0.6`   | How far each wave trails the one above. `0` moves them in perfect parallel. **Higher gives more overlap** |
+| `lag`   | `0.7`   | How far each wave trails the one above. `0` moves them in perfect parallel. **Higher gives more overlap** |
 
 If the waves feel too crowded, lower `lag` first, then `sway`, then the `amp` of the tallest waves.
 
@@ -305,7 +358,7 @@ Clicking empty space sends a distortion outward from the cursor. Each click uses
 | 2     | **Bitcrusher**   | Smooth shapes turn into blocky steps                       | [Lowers the sample rate and resolution](https://en.wikipedia.org/wiki/Bitcrusher) for a lo-fi sound |
 | 3     | **Hard clipper** | Peaks are chopped off flat                                 | [Clipping](<https://en.wikipedia.org/wiki/Clipping_(audio)>), like an overloaded amp                |
 
-Overlapping clicks stack, like chaining effects in a DAW.
+Overlapping clicks stack, like chaining effects in a DAW. On the campus page, one click spreads through all the rows.
 
 ### How a click spreads: `RIPPLE`
 
@@ -322,7 +375,7 @@ Overlapping clicks stack, like chaining effects in a DAW.
 
 ### The effects themselves: `EFFECTS`
 
-To make one effect stronger without changing the others, change the number multiplied by `amount`: `2` in the wavefolder and `3` in the hard clipper. For the bitcrusher, the `4` in `distortionAt()` sets how wide the steps get.
+To make one effect stronger without changing the others, change the number multiplied by `amount`: `2` in the wavefolder and `3` in the hard clipper. For the bitcrusher, the `4` in `distortionAt()` (in `useAsciiCanvas.js`) sets how wide the steps get.
 
 If you reorder `EFFECTS`, update `CRUSH` to the bitcrusher's new position, counting from 0.
 
@@ -332,7 +385,7 @@ If you reorder `EFFECTS`, update `CRUSH` to the bitcrusher's new position, count
 
 **To remove one from a page,** leave it out of `:waves`.
 
-**To remove one everywhere,** delete its entry from `TRACES`.
+**To remove one everywhere,** delete its entry from `TRACES`. First make sure no `<AsciiWave>` or tier in `campuses.js` still uses it, or that page will break.
 
 **To add one,** use the same name in three places:
 
@@ -353,7 +406,7 @@ square: { dark: "#45F414", light: "#2d9e0d" },
 { signal: "square", style: "line", length: 70, speed: 25, amp: 0.05, level: 0.8 },
 ```
 
-If a page uses `:waves`, add the new name there too.
+If a page uses `:waves`, add the new name there too. It also works in `<AsciiWave wave="square" />` right away.
 
 ---
 
@@ -361,20 +414,23 @@ If a page uses `:waves`, add the new name there too.
 
 - **Reduced motion:** visitors with this turned on in their system settings see a still image, and clicks do nothing.
 - **Clicks that don't count:** links, buttons, form fields, drags and scrolls.
+- **Off screen:** drawing stops until the wave is visible again.
 - **Theme:** colors switch with the light/dark toggle.
 - **Frame rate:** capped at about 30 frames per second (`FRAME_MS`). That suits the ASCII look and saves battery.
 - **Hidden from screen readers:** it is purely decorative.
 
 ### Troubleshooting
 
-| Problem                          | Likely cause                                                     |
-| -------------------------------- | ---------------------------------------------------------------- |
-| Waves are drawn over the content | The content isn't in a `relative z-10` wrapper                   |
-| Waves show through a box         | The box is see-through (like `bg-white/5`) or has no background  |
-| Waves don't move                 | Reduced motion is on in your system settings                     |
-| Nothing shows at all             | The names in `:waves` don't match the `signal` names in `TRACES` |
-| Reordering `:waves` does nothing | Expected. Reorder `TRACES` instead                               |
-| Animation is slow                | Raise `:font-size` or show fewer waves                           |
+| Problem                              | Likely cause                                                     |
+| ------------------------------------ | ---------------------------------------------------------------- |
+| Waves are drawn over the content     | The content isn't in a `relative z-10` wrapper                   |
+| Waves show through a box             | The box is see-through (like `bg-white/5`) or has no background  |
+| Waves don't move                     | Reduced motion is on in your system settings                     |
+| Nothing shows at all                 | The names in `:waves` don't match the `signal` names in `TRACES` |
+| A page with `AsciiWave` breaks       | Its `wave` name isn't in `TRACES`                                |
+| `AsciiWave` shows in the wrong place | Its parent isn't `relative`                                      |
+| Reordering `:waves` does nothing     | Expected. Reorder `TRACES` instead                               |
+| Animation is slow                    | Raise `:font-size` or show fewer waves                           |
 
 ---
 

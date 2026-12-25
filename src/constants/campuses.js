@@ -9,15 +9,17 @@
 
 export const title = "Campus Tier List";
 export const intro =
-  "This is the correct opinion. Ranked only by how pretty the campus is. Academics, prestige, and where I actually go to school were not considered.";
+  "This is the correct opinion. Ranked only by how pretty the campus is.";
 
-// energy: how lively the tier's waveform is, from 1 down to 0 (a flat line)
-// A tier that isn't a grade can use an icon (Font Awesome) and a label (shown on
-// hover) in place of the letter, and a repeating pattern in place of the waveform.
+// wave: which wave plays behind the row: tone, dots, clip, heartbeat, spectrum or saw
+// size: how tall it is, from 0 (flat line) to 1 (fills the row)
+// A tier that isn't a grade can use an icon (Font Awesome) in place of the letter,
+// with its name shown on hover, and a repeating text pattern in place of the wave.
 export const tiers = [
   {
     tier: "S",
-    energy: 1,
+    wave: "spectrum",
+    size: 0.85,
     color: { dark: "#ffd627", light: "#c99400" },
     schools: [
       { name: "Brown University", logo: "brown.webp" },
@@ -26,7 +28,8 @@ export const tiers = [
   },
   {
     tier: "A",
-    energy: 0.75,
+    wave: "saw",
+    size: 0.7,
     color: { dark: "#17FFC4", light: "#0FB894" },
     schools: [
       { name: "Purdue University", logo: "purdue.svg", bg: "#CFB991" },
@@ -35,7 +38,8 @@ export const tiers = [
   },
   {
     tier: "B",
-    energy: 0.5,
+    wave: "tone",
+    size: 0.6,
     color: { dark: "#4cc9f0", light: "#4361EE" },
     schools: [
       { name: "MIT", logo: "mit.webp" },
@@ -45,7 +49,8 @@ export const tiers = [
   },
   {
     tier: "C",
-    energy: 0.32,
+    wave: "clip",
+    size: 0.5,
     color: { dark: "#AD49E1", light: "#AD49E1" },
     schools: [
       { name: "Harvard University", logo: "harvard.webp" },
@@ -55,7 +60,8 @@ export const tiers = [
   },
   {
     tier: "D",
-    energy: 0.18,
+    wave: "dots",
+    size: 0.4,
     color: { dark: "#FF8A3D", light: "#F26A00" },
     schools: [
       { name: "Texas A&M University", logo: "tamu.svg" },
@@ -70,7 +76,8 @@ export const tiers = [
   },
   {
     tier: "F",
-    energy: 0,
+    wave: "heartbeat",
+    size: 0.35,
     color: { dark: "#E80F58", light: "#E80F58" },
     schools: [
       { name: "Purdue University in Indianapolis", logo: "purdue-indy.webp" },

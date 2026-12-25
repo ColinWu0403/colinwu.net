@@ -9,7 +9,13 @@
 // - Leave url as "" if you don't have it yet. It shows as plain text, with an
 //   orange reminder on localhost only.
 
-import { gauge, pong, pacman } from "./asciiArt";
+import { pong, pacman, judging } from "./asciiArt";
+import { tiers } from "./campuses";
+
+// Counted from the tier list, leaving out the ones I only want to visit
+const campusCount = tiers
+  .filter((tier) => tier.wave)
+  .reduce((total, tier) => total + tier.schools.length, 0);
 
 export const bio = [
   [
@@ -31,7 +37,7 @@ export const bio = [
 ];
 
 // Each stat is a label, a small ASCII picture, and a description.
-//   art: any short text, a bar like gauge(0.5), or an animation from asciiArt.js
+//   art: any short text, or a bar or animation from asciiArt.js
 export const stats = [
   {
     label: "Siblings",
@@ -63,9 +69,13 @@ export const stats = [
     ],
   },
   {
-    label: "Countries photographed",
-    art: gauge(8 / 195),
-    parts: [{ text: "8", url: "/gallery" }, " down, about 187 to go."],
+    label: "Architecture Credentials",
+    art: judging,
+    parts: [
+      `${campusCount} campuses. This is the `,
+      { text: "correct opinion", url: "/campuses" },
+      ".",
+    ],
   },
   {
     label: "Website rebuilds",

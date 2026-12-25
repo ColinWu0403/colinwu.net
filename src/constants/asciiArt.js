@@ -45,28 +45,15 @@ export const pacman = [
   ...hold("nom nom", 14),
 ];
 
-// A block of text showing an audio waveform, for the campus tier list. The
-// right edge lines up with the left, so copies can be placed end to end.
-//   energy: 0 (flat line) to 1 (loud)
-export function waveform(energy, cols = 160, rows = 9) {
-  const middle = (rows - 1) / 2;
-  const grid = Array.from({ length: rows }, () => Array(cols).fill(" "));
-  const height = (col) => {
-    const x = (col / cols) * Math.PI * 2;
-    const swell = 0.55 + 0.45 * Math.sin(x * 2);
-    const wave = 0.65 * Math.sin(x * 11) + 0.35 * Math.sin(x * 23 + 1);
-    return Math.round(middle - wave * swell * energy * middle * 1.15);
-  };
-  const clamp = (row) => Math.min(rows - 1, Math.max(0, row));
-  for (let col = 0; col < cols; col++) {
-    const from = clamp(height(col));
-    const to = clamp(height(col + 1));
-    for (let r = Math.min(from, middle); r <= Math.max(from, middle); r++) {
-      grid[r][col] = ":";
-    }
-    for (let r = Math.min(from, to); r <= Math.max(from, to); r++) {
-      grid[r][col] = from === to ? "=" : "#";
-    }
-  }
-  return grid.map((row) => row.join("")).join("\n");
-}
+// Can't decide on a tier, then settles on the harshest one
+const verdict = (choice) =>
+  [..."SABCDF"].reduce(
+    (row, letter, i) =>
+      row + letter + (i === choice ? "]" : i + 1 === choice ? "[" : " "),
+    choice === 0 ? "[" : " ",
+  );
+export const judging = [
+  verdict(-1),
+  ...[0, 1, 2, 3, 2, 1, 2, 3, 4, 3, 4].flatMap((i) => hold(verdict(i), 3)),
+  ...hold(verdict(5), 18),
+];

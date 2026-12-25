@@ -1,43 +1,71 @@
 <!-- src/views/Blog.vue -->
 <template>
-  <div class="max-w-4xl mx-auto px-6 md:px-12 py-6">
-    <h1
-      class="mechsuit-font text-2xl font-bold text-blueish dark:text-secondary mb-2"
-    >
-      Blog
-    </h1>
-    <p class="text-primary dark:text-white mb-6">Listen to me yap here</p>
-
-    <div class="space-y-4">
-      <router-link
-        v-for="post in posts"
-        :key="post.slug"
-        :to="`/blog/${post.slug}`"
-        class="block border border-magenta/30 dark:border-secondary/30 rounded-sm px-5 py-3 hover:border-magenta/90 dark:hover:border-secondary/50 hover:bg-pink/10 dark:hover:bg-white/5 transition"
+  <div class="relative">
+    <AsciiWaves
+      class="quiet-center spotlight"
+      :style="{
+        '--column': '28rem',
+        '--light': light.on ? 0.6 : 0,
+        '--light-x': `${light.x}px`,
+        '--light-y': `${light.y}px`,
+      }"
+      :waves="['tone', 'dots', 'spectrum', 'heartbeat', 'saw']"
+    />
+    <div class="relative z-10 max-w-4xl mx-auto px-6 md:px-12 py-6">
+      <h1
+        class="mechsuit-font text-2xl font-bold text-blueish dark:text-secondary mb-2"
       >
-        <h2 class="text-xl font-bold text-primary dark:text-white">
-          {{ post.title }}
-        </h2>
-        <p class="text-gray-600 dark:text-gray-400 text-md mt-1">
-          {{ post.description }}
-        </p>
-        <p class="text-sm text-magenta dark:text-secondary mt-3">
-          {{
-            formatDate(post.date, {
-              year: "numeric",
-              month: "short",
-              day: "numeric",
-            })
-          }}
-        </p>
-      </router-link>
+        Blog
+      </h1>
+      <p class="text-primary dark:text-white mb-6">Listen to me yap here</p>
+
+      <div class="space-y-4">
+        <router-link
+          v-for="post in posts"
+          :key="post.slug"
+          :to="`/blog/${post.slug}`"
+          class="group block border border-magenta/30 dark:border-secondary/30 rounded-sm px-5 py-3 hover:border-magenta dark:hover:border-secondary transition"
+          @pointerenter="moveLight"
+          @pointermove="moveLight"
+          @pointerleave="light.on = false"
+        >
+          <h2
+            class="text-xl font-bold text-primary dark:text-white group-hover:text-magenta dark:group-hover:text-secondary transition"
+          >
+            {{ post.title }}
+          </h2>
+          <p class="text-gray-600 dark:text-gray-400 text-md mt-1">
+            {{ post.description }}
+          </p>
+          <p class="text-sm text-magenta dark:text-secondary mt-3">
+            {{
+              formatDate(post.date, {
+                year: "numeric",
+                month: "short",
+                day: "numeric",
+              })
+            }}
+          </p>
+        </router-link>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup>
+import { reactive } from "vue";
 import { useHead } from "@vueuse/head";
+import AsciiWaves from "../components/AsciiWaves.vue";
 import { formatDate } from "../utils/date";
+
+// Hovering a post lights up the waves behind it, around the cursor
+const light = reactive({ on: false, x: 0, y: 0 });
+function moveLight(e) {
+  if (e.pointerType !== "mouse") return;
+  light.on = true;
+  light.x = e.clientX;
+  light.y = e.clientY;
+}
 
 const modules = import.meta.glob("../content/blog/\*.md", {
   eager: true,

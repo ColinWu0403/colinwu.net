@@ -2,7 +2,7 @@
 
 Animated audio-style waves made of text characters. Clicking the page distorts them. There are two components:
 
-- **`AsciiWaves`**: several waves as a full-screen background. Used in `Home.vue` (four waves) and `About.vue` (all six), fading behind the content
+- **`AsciiWaves`**: several waves as a full-screen background. Used in `Home.vue`, `Blog.vue` and `About.vue`, fading behind the content
 - **`AsciiWave`**: one wave that stays inside a box. Used for each row in `Campuses.vue`
 
 | File                            | What's in it                                                     |
@@ -245,6 +245,8 @@ Add the class to turn it on. `--column` is half the width of the page's content,
 <!-- Home: max-w-6xl, the default -->
 <AsciiWaves class="quiet-center" style="--column: 24rem" />
 <!-- About: max-w-3xl -->
+<AsciiWaves class="quiet-center" style="--column: 28rem" />
+<!-- Blog: max-w-4xl -->
 ```
 
 | Value            | Now                  | What it does                                                                                  |
@@ -254,9 +256,13 @@ Add the class to turn it on. `--column` is half the width of the page's content,
 | `--bright-until` | `10rem` past content | Where full brightness ends. A **smaller** number brings the bright part closer to the content |
 | `--quiet-from`   | `1rem` past content  | Where the faint area begins. Keep it smaller than `--bright-until`                            |
 
-`--quiet`, `--bright-until` and `--quiet-from` affect both pages. The `1.5rem` in `--quiet-from` is the bright sliver at each edge on small screens.
+`--quiet`, `--bright-until` and `--quiet-from` affect every page. The `1.5rem` in `--quiet-from` is the bright sliver at each edge on small screens.
 
-Waves only show behind plain text. Boxes such as the profile banner and project cards have solid backgrounds that cover them.
+Waves show behind plain text and the see-through cards on the blog page. Boxes such as the profile banner and project cards have solid backgrounds that cover them.
+
+### Around the cursor: `.spotlight` in `src/index.css`
+
+On the blog page, hovering a post lights up the waves near the cursor. Change the strength with the `0.6` next to `--light` in `Blog.vue`, and the width with the `16rem` in `index.css`.
 
 ### Behind the navbar and footer: `fade` in `AsciiWaves.vue`
 

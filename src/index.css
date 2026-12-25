@@ -83,11 +83,31 @@ a:hover {
   --quiet: rgb(0 0 0 / 0.15);
   --bright-until: max(0px, 50% - var(--column, 36rem) - 10rem);
   --quiet-from: max(1.5rem, 50% - var(--column, 36rem) - 1rem);
-  mask-image: linear-gradient(
+  --fade: linear-gradient(
     to right,
     #000 var(--bright-until),
     var(--quiet) var(--quiet-from),
     var(--quiet) calc(100% - var(--quiet-from)),
     #000 calc(100% - var(--bright-until))
   );
+  mask-image: var(--fade);
+}
+
+/* Add to .quiet-center to light up the waves around a point, like a flashlight.
+   --light turns it on (0-1); --light-x and --light-y are its place on screen. */
+@property --light {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.quiet-center.spotlight {
+  mask-image:
+    radial-gradient(
+      circle at var(--light-x, 50%) var(--light-y, 50%),
+      rgb(0 0 0 / var(--light)),
+      transparent 16rem
+    ),
+    var(--fade);
+  transition: --light 0.35s ease;
 }

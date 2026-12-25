@@ -97,6 +97,14 @@ const routes = [
     component: GalleryPost,
     meta: { title: "Gallery", noScroll: true },
   },
+  {
+    path: "/campuses",
+    name: "Campuses",
+    component: () => import("../views/Campuses.vue"),
+    meta: {
+      title: "Campus Tier List",
+    },
+  },
   // {
   //   path: "/other",
   //   name: "Other",

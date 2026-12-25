@@ -70,7 +70,8 @@
                   v-if="i > 0"
                   aria-hidden="true"
                   class="text-blueish dark:text-secondary"
-                  >{{ " ~ " }}</span><LinkedText :parts="[item]" />
+                  >{{ " ~ " }}</span
+                ><LinkedText :parts="[item]" />
               </template>
               <span v-if="!interest.items.length" class="text-orange">{{
                 emptyNote

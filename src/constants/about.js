@@ -45,7 +45,7 @@ export const stats = [
       "Documentation Here: ",
       {
         icon: "fas fa-utensils",
-        label: "My Beli",
+        label: "My Beli: @lyenz",
         url: "https://beliapp.co/profile/lyenz",
       },
       ".",
@@ -80,24 +80,45 @@ export const interests = [
   {
     label: "Artists",
     items: [
-      { text: "Title Fight", url: "/blog/2026_June_Music" },
-      { text: "2hollis", url: "/blog/2026_November_Music" },
       "Jane Remover",
+      { text: "Title Fight", url: "/blog/2026_June_Music" },
       "Frost Children",
-      "Penfold",
+      "Porter Robinson【=◈︿◈=】",
     ],
   },
   {
     label: "Albums",
     items: [
-      { text: "Hyperview", url: "/blog/2026_June_Music" },
-      { text: "Victory", url: "/blog/2026_July_Music" },
-      { text: "Pylon", url: "/blog/2026_September_Music" },
-      { text: "A Stranger To You", url: "/blog/2026_October_Music" },
-      { text: "Pirouette", url: "/blog/2026_November_Music" },
+      {
+        text: "Revengeseekerz",
+        url: "https://janeremover.bandcamp.com/album/revengeseekerz",
+      },
+      {
+        text: "Hyperview",
+        url: "/blog/2026_June_Music",
+      },
+      {
+        text: "Chameleon",
+        url: "https://traumaray.bandcamp.com/album/chameleon",
+      },
+      {
+        text: "Nurture",
+        url: "https://nurture.art/",
+      },
+      {
+        text: "Imaginal Disk",
+        url: "https://magdalenabay.bandcamp.com/album/imaginal-disk",
+      },
     ],
   },
-  { label: "Film & TV", items: [] },
-  { label: "Games", items: [] },
-  { label: "Books", items: [] },
+  {
+    label: "Film & TV",
+    items: [
+      { text: "Dark", url: "https://dark.netflix.io/en" },
+      "Vinland Saga",
+      "Tron: Legacy",
+      { text: "Look Back", url: "https://www.imdb.com/title/tt31711040/" },
+    ],
+  },
+  { label: "Games", items: ["Warframe", "Minecraft"] },
 ];

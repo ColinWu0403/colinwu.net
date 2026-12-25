@@ -1,24 +1,21 @@
 <!-- src/views/Campuses.vue -->
-<!-- Campus tier list, laid out like tracks in a DAW: the better the tier, the
-     livelier its waveform. Content is in constants/campuses.js. -->
+<!-- Campus tier list, laid out like tracks in a DAW, each with its own wave.
+     Content is in constants/campuses.js. -->
 <script setup>
 import { reactive, ref } from "vue";
 import { useHead } from "@vueuse/head";
+import AsciiWave from "../components/AsciiWave.vue";
 import CursorTooltip from "../components/CursorTooltip.vue";
 import { title, intro, tiers } from "../constants/campuses";
-import { waveform } from "../constants/asciiArt";
 
 const tooltip = ref(null);
 const status = reactive({}); // logo file -> "loaded" or "failed"
 
 const tracks = tiers.map((tier) => ({
   ...tier,
-  wave: tier.pattern ? tier.pattern.repeat(8) : waveform(tier.energy),
   style: {
     "--tier-dark": tier.color.dark,
     "--tier-light": tier.color.light,
-    // Livelier tiers also scroll faster
-    "--scroll": `${30 / Math.sqrt(tier.energy || 0.5)}s`,
   },
 }));
 
@@ -67,13 +64,16 @@ useHead({
         </h2>
 
         <div class="lane relative flex-1 min-w-0 overflow-hidden">
-          <div
-            aria-hidden="true"
-            class="wave"
-            :class="{ flat: track.energy === 0, rightward: track.pattern }"
-          >
-            <pre>{{ track.wave }}</pre>
-            <pre>{{ track.wave }}</pre>
+          <AsciiWave
+            v-if="track.wave"
+            :wave="track.wave"
+            :size="track.size"
+            :color="track.color"
+          />
+          <div v-else aria-hidden="true" class="pattern">
+            <pre v-for="copy in 2" :key="copy">{{
+              track.pattern.repeat(8)
+            }}</pre>
           </div>
 
           <div class="relative p-3 md:p-4">
@@ -146,7 +146,7 @@ useHead({
 }
 
 /* Two copies side by side; sliding by one copy's width loops without a seam */
-.wave {
+.pattern {
   position: absolute;
   top: 50%;
   left: 0;
@@ -154,18 +154,10 @@ useHead({
   color: var(--tier);
   opacity: 0.45;
   translate: 0 -50%;
-  animation: scroll var(--scroll) linear infinite;
+  animation: scroll 42s linear infinite reverse;
 }
 
-.wave.flat {
-  animation: none;
-}
-
-.wave.rightward {
-  animation-direction: reverse;
-}
-
-.wave pre {
+.pattern pre {
   font-family: "IBM Plex Mono", monospace;
   font-size: 10px;
   line-height: 11px;
@@ -186,7 +178,7 @@ useHead({
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wave {
+  .pattern {
     animation: none;
   }
 }

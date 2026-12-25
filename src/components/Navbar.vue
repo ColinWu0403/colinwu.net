@@ -43,9 +43,7 @@
           :to="link.path"
           class="nav-link relative text-lg pb-1 link-underline"
           :class="{
-            'nav-link-active text-magenta dark:text-secondary': isCurrentRoute(
-              link.path,
-            ),
+            'nav-link-active': isCurrentRoute(link.path),
           }"
         >
           {{ link.name }}
@@ -116,9 +114,10 @@ const toggleMobileMenu = () => {
 </script>
 
 <style scoped>
+/* Colors are set per theme in index.css. Don't add dark: classes here: they
+   outrank the hover and active rules below. */
 .nav-link {
   text-decoration: none;
-  @apply text-primary dark:text-white;
   color: var(--nav-link-color);
   transition: color 0.3s ease;
 }

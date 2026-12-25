@@ -26,15 +26,15 @@ body {
 :root {
   --divider-accent: #17ffc4;
   --nav-link-color: #040112;
-  --nav-link-hover: #ffd627;
+  --nav-link-hover: #4361ee;
   --nav-link-active: #e80f58;
 }
 
 .dark {
   --divider-accent: #17ffc4;
   --nav-link-color: #ffffff;
-  --nav-link-hover: #ffd627;
-  --nav-link-active: #e80f58;
+  --nav-link-hover: #17ffc4;
+  --nav-link-active: #ffd627;
 }
 
 a:hover {
